@@ -27,3 +27,7 @@ func wasmimport_ModelClose(self0 uint32)
 //go:wasmimport wasmvision:platform/vlm [method]model.prompt
 //go:noescape
 func wasmimport_ModelPrompt(self0 uint32, text0 *uint8, text1 uint32, mat0 uint32, result *cm.Result[string, string, VlmError])
+
+//go:wasmimport wasmvision:platform/vlm [method]model.prompt-and-save
+//go:noescape
+func wasmimport_ModelPromptAndSave(self0 uint32, text0 *uint8, text1 uint32, mat0 uint32, processor0 *uint8, processor1 uint32, key0 *uint8, key1 uint32, result *cm.Result[VlmError, bool, VlmError])

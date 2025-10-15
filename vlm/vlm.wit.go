@@ -86,6 +86,29 @@ func (self Model) Prompt(text string, mat uint32) (result cm.Result[string, stri
 	return
 }
 
+// PromptAndSave represents the imported method "prompt-and-save".
+//
+// Prompt the model using a text query along with an image mat, then save the result
+// into the processor datastore.
+// This function returns immediately and then saves the results into the datastore
+// location asynchronously.
+//
+// It will return either success or an error from starting the operation.
+//
+//	prompt-and-save: func(text: string, mat: u32, processor: string, key: string) ->
+//	result<bool, vlm-error>
+//
+//go:nosplit
+func (self Model) PromptAndSave(text string, mat uint32, processor string, key string) (result cm.Result[VlmError, bool, VlmError]) {
+	self0 := cm.Reinterpret[uint32](self)
+	text0, text1 := cm.LowerString(text)
+	mat0 := (uint32)(mat)
+	processor0, processor1 := cm.LowerString(processor)
+	key0, key1 := cm.LowerString(key)
+	wasmimport_ModelPromptAndSave((uint32)(self0), (*uint8)(text0), (uint32)(text1), (uint32)(mat0), (*uint8)(processor0), (uint32)(processor1), (*uint8)(key0), (uint32)(key1), &result)
+	return
+}
+
 // VlmError represents the enum "wasmvision:platform/vlm#vlm-error".
 //
 // VLM errors returned by the runtime.
